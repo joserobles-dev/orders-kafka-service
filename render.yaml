@@ -6,10 +6,18 @@ services:
     dockerfilePath: ./Dockerfile
     healthCheckPath: /api/v1/orders/health
     envVars:
-      - key: SPRING_DATASOURCE_URL
+      - key: DB_HOST
         fromDatabase:
           name: orders-postgres
-          property: connectionString
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: orders-postgres
+          property: port
+      - key: DB_NAME
+        fromDatabase:
+          name: orders-postgres
+          property: database
       - key: SPRING_DATASOURCE_USERNAME
         fromDatabase:
           name: orders-postgres

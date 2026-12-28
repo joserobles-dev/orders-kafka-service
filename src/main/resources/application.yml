@@ -5,7 +5,7 @@ spring:
   application:
     name: orders-kafka-service
   datasource:
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/orders_db}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:orders_db}}
     username: ${SPRING_DATASOURCE_USERNAME:orders_user}
     password: ${SPRING_DATASOURCE_PASSWORD:orders_pass}
   jpa:
