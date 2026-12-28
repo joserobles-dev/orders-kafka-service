@@ -18,8 +18,16 @@ services:
         fromDatabase:
           name: orders-postgres
           property: password
+      - key: SPRING_PROFILES_ACTIVE
+        value: aiven
       - key: SPRING_KAFKA_BOOTSTRAP_SERVERS
-        sync: false # Set your free external Kafka broker (e.g. Aiven / Upstash / Confluent)
+        sync: false # Aiven Service URI (e.g. kafka-xxxx.aivencloud.com:12345)
+      - key: AIVEN_CA_CERT
+        sync: false # Paste contents of ca.pem from Aiven Console
+      - key: AIVEN_ACCESS_CERT
+        sync: false # Paste contents of service.cert from Aiven Console
+      - key: AIVEN_ACCESS_KEY
+        sync: false # Paste contents of service.key from Aiven Console
 
 databases:
   - name: orders-postgres

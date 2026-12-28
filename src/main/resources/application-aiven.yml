@@ -1,0 +1,10 @@
+# Activated on Render.com via SPRING_PROFILES_ACTIVE=aiven
+spring:
+  kafka:
+    properties:
+      security.protocol: SSL
+      ssl.truststore.type: PEM
+      ssl.truststore.certificates: ${AIVEN_CA_CERT}
+      ssl.keystore.type: PEM
+      ssl.keystore.certificate.chain: ${AIVEN_ACCESS_CERT}
+      ssl.keystore.key: ${AIVEN_ACCESS_KEY}
