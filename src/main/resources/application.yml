@@ -1,0 +1,30 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: orders-kafka-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/orders_db}
+    username: ${SPRING_DATASOURCE_USERNAME:orders_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:orders_pass}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    listener:
+      auto-startup: ${KAFKA_LISTENER_AUTO_START:true}
+    producer:
+      acks: all
+      retries: 3
+      compression-type: lz4
+      properties:
+        enable.idempotence: true
+        linger.ms: 10
+        batch.size: 32768
+    consumer:
+      group-id: orders-workers
+      auto-offset-reset: earliest
+      properties:
+        partition.assignment.strategy: org.apache.kafka.clients.consumer.CooperativeStickyAssignor

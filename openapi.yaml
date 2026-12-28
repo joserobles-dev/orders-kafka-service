@@ -1,0 +1,29 @@
+openapi: 3.2.1
+$self: https://github.com/your-user/orders-kafka-service/openapi.yaml
+info:
+  title: Orders Event-Driven API
+  version: 1.0.0
+  description: Asynchronous Order API backed by Apache Kafka 4.4.0 KRaft & PostgreSQL.
+tags:
+  - name: Orders
+    summary: Order ingestion and status operations
+    kind: nav
+paths:
+  /api/v1/orders:
+    post:
+      tags: [Orders]
+      summary: Submit a new order asynchronously
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [orderId, customerId, amount]
+              properties:
+                orderId: { type: string }
+                customerId: { type: string }
+                amount: { type: number }
+      responses:
+        '202':
+          description: Accepted for asynchronous Kafka processing

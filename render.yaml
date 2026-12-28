@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: orders-kafka-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/v1/orders/health
+    envVars:
+      - key: SPRING_DATASOURCE_URL
+        fromDatabase:
+          name: orders-postgres
+          property: connectionString
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: orders-postgres
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: orders-postgres
+          property: password
+      - key: SPRING_KAFKA_BOOTSTRAP_SERVERS
+        sync: false # Set your free external Kafka broker (e.g. Aiven / Upstash / Confluent)
+
+databases:
+  - name: orders-postgres
+    plan: free
+    databaseName: orders_db
+    user: orders_user
